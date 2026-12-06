@@ -1,0 +1,6 @@
+# Un feed RSS por línea. Verificá que cada uno responda antes de la primera corrida.
+https://www.rollingstone.com/music/feed/
+https://www.nme.com/feed
+https://consequence.net/feed/
+https://ultimateclassicrock.com/feed/
+https://www.billboard.com/feed/

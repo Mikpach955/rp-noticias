@@ -1,0 +1,5 @@
+feedparser
+anthropic
+requests
+google-api-python-client
+google-auth
