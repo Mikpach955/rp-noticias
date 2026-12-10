@@ -12,6 +12,8 @@ Uso:
 import argparse, datetime as dt, json, os, random, re, subprocess, sys, time
 from pathlib import Path
 
+from voz_reglas import REGLAS_PROMPT, para_voz
+
 ROOT = Path(__file__).parent
 ASSETS = ROOT / "assets"
 OUT = ROOT / "out"
@@ -94,10 +96,11 @@ def redactar(items, n):
                       for i, x in enumerate(items))
     prompt = f"""Sos periodista de una FM de rock y pop. De la lista elegí las {n} noticias más
 interesantes para el público (pop y rock en inglés; sin reguetón, trap ni música urbana; sin
-repetir artista). Redactá cada una como texto de locución en español neutro (sin voseo),
-tono ágil de radio FM, SIN emojis ni títulos, exactamente apto para leer en voz alta,
+repetir artista). Redactá cada una como texto de locución, tono ágil de radio FM,
+SIN emojis ni títulos, exactamente apto para leer en voz alta,
 máximo {MAX_CHARS} caracteres. No inventes datos: usá solo lo que dice la nota.
-Escribí los nombres de artistas y temas tal como se escriben, sin pronunciación figurada.
+
+{REGLAS_PROMPT}
 Respondé SOLO un JSON: [{{"idx": <número>, "texto": "<locución>"}}, ...]
 
 {lista}"""
@@ -203,7 +206,7 @@ def main():
     guion = []
     for i, n in enumerate(notas, 1):
         voz = tmp / f"voz{i}.mp3"
-        tts(n["texto"], voz)
+        tts(para_voz(n["texto"]), voz)   # el guion conserva el texto original
         destino = OUT / f"RP_Noticia_{hoy}_{i:02d}.mp3"
         mezclar(voz, elegir("intro"), elegir("outro"), elegir("bed"), destino, tmp)
         guion.append(f"{destino.name}\n{n['texto']}\nFuente: {n['fuente']['link']}\n")
